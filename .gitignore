@@ -1,0 +1,5 @@
+venv/
+roms/
+results/
+__pycache__
+__init__.py

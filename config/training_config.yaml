@@ -1,0 +1,28 @@
+# Training configuration
+category_config: "config/categories/platformer.yaml"
+num_episodes: 10000
+learning_rate: 0.0003
+batch_size: 32
+buffer_size: 100000
+gamma: 0.99
+gae_lambda: 0.95
+clip_epsilon: 0.2
+entropy_coef: 0.01
+value_loss_coef: 0.5
+max_grad_norm: 0.5
+
+# Architecture
+feature_dim: 512
+hidden_dim: 256
+
+# Training schedule
+eval_freq: 10  # Evaluate 10 episodes
+checkpoint_freq: 25  # Save checkpoint every 25 episodes
+log_freq: 10
+
+# Games to train on
+training_games:
+  - "SonicTheHedgehog2-Genesis-v0"
+  - "SuperMarioWorld-Snes-v0"
+  - "MegaMan2-Nes-v0"
+  - "SuperCastlevaniaIV-Snes-v0"

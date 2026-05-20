@@ -1,0 +1,228 @@
+category: "platformer"
+description: "2D platformer games - speedrun optimized"
+
+# Universal actions available to the agent (13 actions, consistent across games)
+universal_actions:
+  - name: "NO_OP"
+    id: 0
+  - name: "LEFT"
+    id: 1
+  - name: "RIGHT"
+    id: 2
+  - name: "JUMP"
+    id: 3
+  - name: "LEFT_JUMP"
+    id: 4
+  - name: "RIGHT_JUMP"
+    id: 5
+  - name: "DOWN"
+    id: 6
+  - name: "UP"
+    id: 7
+  - name: "ATTACK"
+    id: 8
+  - name: "LEFT_ATTACK"
+    id: 9
+  - name: "RIGHT_ATTACK"
+    id: 10
+  - name: "LEFT_JUMP_ATTACK"
+    id: 11
+  - name: "RIGHT_JUMP_ATTACK"
+    id: 12
+
+training_games:
+  # Sonic the Hedgehog 2 - Genesis (12 buttons)
+  - name: "SonicTheHedgehog2-Genesis-v0"
+    game_type: "sonic"
+    button_count: 12
+    action_mapping:
+      universal_to_game:
+        0: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]              # NO_OP
+        1: [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]              # LEFT
+        2: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]              # RIGHT
+        3: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]              # JUMP (B)
+        4: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]              # LEFT_JUMP (B + LEFT)
+        5: [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]              # RIGHT_JUMP (B + RIGHT)
+        6: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]              # DOWN
+        7: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]              # UP
+        8: [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]              # ATTACK = CHARGE SPIN DASH (A + DOWN)
+        9: [0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0]              # LEFT_ATTACK = CHARGE LEFT (A + DOWN + LEFT)
+        10: [0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0]             # RIGHT_ATTACK = CHARGE RIGHT (A + DOWN + RIGHT)
+        11: [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]             # LEFT_JUMP_ATTACK (A + LEFT)
+        12: [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]             # RIGHT_JUMP_ATTACK (A + RIGHT)
+    reward_config:
+      phase: "speedrun"        # options: speedrun, exploration, aggressive
+      dx_multiplier: 0.5
+      speed_bonus_max: 15.0
+      rings_bonus: 10.0
+      score_multiplier: 0.05
+      level_complete_bonus: 1500.0
+      death_penalty: 100.0
+      stagnation_penalty_base: 1.0
+      stagnation_penalty_increment: 0.15
+      max_steps: 10000
+
+  # Super Mario World - SNES (12 buttons)
+  - name: "SuperMarioWorld-Snes-v0"
+    game_type: "mario"
+    button_count: 12
+    action_mapping:
+      universal_to_game:
+        0: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]              # NO_OP
+        1: [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]              # LEFT
+        2: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]              # RIGHT
+        3: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]              # JUMP = TWIRL (A)
+        4: [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0]              # LEFT_JUMP = LEFT + A
+        5: [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0]              # RIGHT_JUMP = RIGHT + A
+        6: [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]              # DOWN
+        7: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]              # UP
+        8: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]              # ATTACK = RUN (X)
+        9: [0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0]              # LEFT_ATTACK = LEFT + X
+        10: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0]             # RIGHT_ATTACK = RIGHT + X (MOST USED: ~83%)
+        11: [0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0]             # LEFT_JUMP_ATTACK = LEFT + A + X
+        12: [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0]             # RIGHT_JUMP_ATTACK = RIGHT + A + X (~15%)
+    reward_config:
+      phase: "speedrun"
+      dx_multiplier: 0.5
+      run_bonus: 5.0
+      jump_stuck_bonus: 5.0
+      coins_bonus: 15.0
+      score_multiplier: 0.03
+      powerup_bonus: 50.0
+      level_complete_bonus: 1000.0
+      death_penalty: 50.0
+      stagnation_penalty_base: 1.0
+      stagnation_penalty_increment: 0.2
+      max_steps: 10000
+
+  # Mega Man 2 - NES (9 buttons)
+  - name: "MegaMan2-Nes-v0"
+    game_type: "megaman"
+    button_count: 9
+    action_mapping:
+      universal_to_game:
+        0:  [0, 0, 0, 0, 0, 0, 0, 0, 0]   # NOOP
+        1:  [0, 0, 0, 0, 0, 0, 1, 0, 0]    # LEFT
+        2:  [0, 0, 0, 0, 0, 0, 0, 1, 0]    # RIGHT
+        3:  [0, 0, 0, 0, 0, 0, 0, 0, 1]    # JUMP (A)
+        4:  [0, 0, 0, 0, 0, 0, 1, 0, 1]    # LEFT_JUMP (LEFT + A)
+        5:  [0, 0, 0, 0, 0, 0, 0, 1, 1]    # RIGHT_JUMP (RIGHT + A)
+        6:  [0, 0, 0, 0, 0, 1, 0, 0, 0]    # DOWN
+        7:  [0, 0, 0, 0, 1, 0, 0, 0, 0]    # UP
+        8:  [1, 0, 0, 0, 0, 0, 0, 0, 0]    # ATTACK = SHOOT (B)
+        9:  [1, 0, 0, 0, 0, 0, 1, 0, 0]    # LEFT_ATTACK
+        10: [1, 0, 0, 0, 0, 0, 0, 1, 0]    # RIGHT_ATTACK
+        11: [1, 0, 0, 0, 0, 0, 1, 0, 1]    # LEFT_JUMP_ATTACK
+        12: [1, 0, 0, 0, 0, 0, 0, 1, 1]    # RIGHT_JUMP_ATTACK
+      reward_config:
+      phase: "speedrun"
+      dx_multiplier: 0.4
+      right_direction_bonus: 0.2
+      boss_damage_multiplier: 3.0
+      combo_bonus: 0.5
+      boss_defeat_bonus: 500.0
+      health_penalty_multiplier: 3.0
+      critical_health_penalty: 3.33
+      death_penalty: 50.0
+      stagnation_penalty_base: 1.5
+      stagnation_penalty_increment: 0.05
+      max_steps: 10000
+
+  # Super Castlevania IV - SNES (12 buttons)
+  - name: "SuperCastlevaniaIV-Snes-v0"
+    game_type: "castlevania"
+    button_count: 12
+    action_mapping:
+      universal_to_game:
+        0:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   # NOOP
+        1:  [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]    # LEFT
+        2:  [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]    # RIGHT
+        3:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]    # JUMP (B)
+        4:  [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]    # LEFT_JUMP
+        5:  [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]    # RIGHT_JUMP
+        6:  [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]    # DOWN
+        7:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]    # UP
+        8:  [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]    # ATTACK = WHIP (Y)
+        9:  [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]    # LEFT_ATTACK
+        10: [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]    # RIGHT_ATTACK
+        11: [1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]    # LEFT_JUMP_ATTACK
+        12: [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]    # RIGHT_JUMP_ATTACK
+    reward_config:
+      phase: "speedrun"
+      dx_multiplier: 0.5
+      right_direction_bonus: 0.2
+      boss_damage_multiplier: 4.0
+      combo_bonus: 0.5
+      boss_defeat_bonus: 500.0
+      enemy_kill_bonus_small: 30.0
+      enemy_kill_bonus_large: 50.0
+      heart_bonus: 15.0
+      health_penalty_multiplier: 4.0
+      critical_health_penalty: 3.75
+      death_penalty: 60.0
+      void_fall_penalty: -80.0
+      vertical_action_bonus: 0.3
+      stagnation_penalty_base: 1.5
+      stagnation_penalty_increment: 0.05
+      max_steps: 10000
+
+# Observation space configuration (matches all scripts)
+observation_space:
+  type: "grayscale"
+  frame_skip: 4
+  stack_frames: 4
+  resize: [84, 84]
+  normalize: true
+
+# Wrapper configuration (matches SimpleRetroWrapper)
+wrappers:
+  speedrun_tracking: true
+  stagnation_penalty: true
+  completion_bonus: true
+  death_warmup_frames: 60
+
+# Reward configuration defaults (applied if game-specific not found)
+default_reward_config:
+  position_coefficient: 8.0
+  time_penalty: -0.002
+  death_penalty: 1.0
+  level_complete_bonus: 100.0
+  max_steps: 10000
+  stuck_threshold: 20
+
+# Training configuration
+training:
+  curriculum_enabled: true
+  initial_game: "MegaMan2-Nes-v0"
+  reward_phase: "speedrun"        # speedrun, exploration, aggressive
+  num_episodes: 10000
+  buffer_size: 100000
+  batch_size: 32
+  gamma: 0.99
+  learning_rate: 0.0001
+  tau: 0.001
+  update_every: 100
+  eps_start: 0.99
+  eps_end: 0.05
+  eps_decay: 500
+  log_freq: 10
+  eval_freq: 100
+  checkpoint_freq: 500
+
+# Game-specific info for SimpleRetroWrapper
+game_detection:
+  sonic:
+    x_addr: null          # Obtained from retro info
+    lives_addr: null
+    act_addrs: [0xFE11, 0xFE10, 0xFF11]
+  mario:
+    x_uses_absolute: true
+    fade_addr: 0x0DAE
+    level_end_flag: "level_end"
+  megaman:
+    lives_addr: 0x00A8
+    health_addr: 0x06C0
+    boss_health_addr: 0x06C1
+  castlevania:
+    fade_addr: 0x0DAE
+    boss_health_key: "boss_health"
